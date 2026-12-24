@@ -2,20 +2,28 @@
 
 SGMT is a semi-supervised visible-infrared person re-identification method trained with labeled visible images and unlabeled infrared images. In the reference-assisted evaluation, an infrared query is paired with a coarse appearance description, while the visible gallery is encoded from RGB images alone.
 
-## Dependencies
+## Requirements
 
-- **PyTorch and torchvision** for training and image transforms. Install a matching pair for your CUDA runtime.
-- **Transformers** for the RoBERTa-base encoder and tokenizer. The code loads both from a local model directory.
-- **NLTK** for tokenization and part-of-speech tagging in the text-alignment losses. Install the tokenizer and English tagger data required by your NLTK version.
-- **NumPy and scikit-learn** for array operations and Gaussian-mixture confidence estimation.
+Reference environment:
 
-Other dependencies used by the code are Pillow, PyYAML, EasyDict, einops, and tensorboardX.
+- Python 3.8.13
+- PyTorch 1.10.0+cu113
+- torchvision 0.11.0+cu113
+- Transformers 4.33.3
 
-## Data and text resources
+Also install `numpy`, `scikit-learn`, `nltk`, `Pillow`, `PyYAML`, `easydict`, `einops`, and `tensorboardX`. Install the NLTK Punkt tokenizer and English POS tagger data for your NLTK version.
 
-1. Obtain SYSU-MM01 and RegDB from their maintainers. Set `dataset_path` in the dataset YAML to the parent directory of `SYSUMM01/` and `RegDB/`, with a trailing slash. Retain the SYSU-MM01 camera folders and `exp/` files, and the RegDB `idx/` split files.
-2. Obtain the coarse appearance descriptions and identity mappings from [YYDS](https://github.com/dyhBUPT/YYDS). Save them as JSON objects in `references/` (or set `SGMT_REFERENCE_DIR`): `sysu_descriptions.json` and `regdb_descriptions.json` map benchmark person IDs to descriptions; `sysu_label_to_pid.json` maps contiguous SYSU training labels to benchmark person IDs. JSON keys are integer IDs written as strings.
-3. Place the local RoBERTa-base model and tokenizer in `pretrained/roberta-base/`, or set `SGMT_ROBERTA_PATH`. Set `file_name` in each YAML to a writable output directory.
+## Data preparation
+
+1. Put `SYSUMM01/` and `RegDB/` under `dataset_path` in the YAML (include the trailing slash). Keep the original `exp/` and `idx/` splits.
+2. `utils_new.py` loads the [YYDS](https://github.com/dyhBUPT/YYDS) text resources from `references/` (override: `SGMT_REFERENCE_DIR`).
+
+   | File | Contents |
+   | --- | --- |
+   | `sysu_descriptions.json`, `regdb_descriptions.json` | Person ID to description |
+   | `sysu_label_to_pid.json` | SYSU training label to person ID |
+
+3. Put RoBERTa-base in `pretrained/roberta-base/` (override: `SGMT_ROBERTA_PATH`).
 
 ## Training
 
