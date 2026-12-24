@@ -48,4 +48,4 @@ python main_test_origin.py --config config/config_regdb.yaml --resume --resume_p
 
 ## Acknowledgments
 
-The semi-supervised training pipeline builds on MUCG. The reference-assisted setup and coarse descriptions follow [YYDS](https://github.com/dyhBUPT/YYDS). The classifier-based label assignment follows [OTLA](https://github.com/wjm-wjm/OTLA-ReID).
+Our training pipeline builds on MUCG, and the label assignment follows [OTLA](https://github.com/wjm-wjm/OTLA-ReID). We use the coarse appearance descriptions from [YYDS](https://github.com/dyhBUPT/YYDS).
