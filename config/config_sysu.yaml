@@ -1,0 +1,51 @@
+
+dataset: sysu
+dataset_path: ./datasets/
+mode: all
+workers: 5
+dataset_num_size: 1
+
+arch: resnet50
+pool_dim: 2048
+per_add_iters: 1
+lambda_sk: 25
+
+optim: adam
+
+max_epoch: 80
+lr: 0.0035
+ssvi_lr_p: 3
+
+file_name: ./outputs/sysu/
+setting: semi-supervised
+train_visible_image_path: ''
+train_visible_label_path: ''
+seed: 0
+gpu: 1
+model_path: save_model/
+log_path: log/
+vis_log_path: vis_log/
+save_epoch: 40
+img_w: 192
+img_h: 384
+train_batch_size: 4
+num_pos: 4
+test_batch_size: 48
+start_epoch: 0
+end_epoch: 181
+eval_epoch: 1
+
+margin: 0.3
+lambda_vr: 0.1
+lambda_rv: 0.5
+
+text_mode: v2
+lambda_3: 1
+lambda_4: 1
+
+lambda_kl_colors: 5.0
+alpha_feature_fusion: 0.8
+alpha_feature_warmup_start: 30
+alpha_feature_warmup_epochs: 20
+use_feature_guided_ot: true
+lambda_cost: 1.0

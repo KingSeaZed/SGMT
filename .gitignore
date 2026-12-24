@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+datasets/
+references/
+pretrained/
+outputs/
+*.pth
+*.pt
+*.npy
+*.log

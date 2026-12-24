@@ -1,0 +1,52 @@
+
+dataset: regdb
+dataset_path: ./datasets/
+trial: 1
+mode: thermaltovisible
+workers: 4
+dataset_num_size: 2
+
+arch: resnet50
+pool_dim: 1024
+per_add_iters: 5
+lambda_sk: 25
+
+optim: adam
+
+max_epoch: 80
+lr: 0.0035
+ssvi_lr_p: 1.5
+
+file_name: ./outputs/regdb/
+setting: semi-supervised
+train_visible_image_path: ../dataset/RegDB/spcl_uda_market1501TOregdb_rgb_train_rgb_resized_img.npy
+train_visible_label_path: ../dataset/RegDB/spcl_uda_market1501TOregdb_rgb_train_rgb_resized_label.npy
+seed: 0
+gpu: 1
+model_path: save_model/
+log_path: log/
+vis_log_path: vis_log/
+save_epoch: 40
+img_w: 144
+img_h: 288
+train_batch_size: 4
+num_pos: 8
+test_batch_size: 64
+start_epoch: 0
+end_epoch: 101
+eval_epoch: 1
+
+margin: 0.3
+lambda_vr: 0.1
+lambda_rv: 0.5
+
+text_mode: v2
+lambda_3: 1
+lambda_4: 1
+
+lambda_kl_colors: 5.0
+alpha_feature_fusion: 0.8
+alpha_feature_warmup_start: 30
+alpha_feature_warmup_epochs: 20
+use_feature_guided_ot: true
+lambda_cost: 1.0
