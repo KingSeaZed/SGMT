@@ -279,35 +279,32 @@ def trainer(args, epoch, device, probI, ir_p_index, main_net, adjust_learning_ra
             loss_ce, loss_brige_prob = criterion[5](output_clss, labels, attention_lam[:, 0].detach())
 
 
-        joint_rate = 10
         if args.dataset == "sysu":
             if epoch < 2:
                 loss = loss_id_rgb + loss_tri_rgb + loss_id_ir + loss_tri_ir \
                         + loss_id_rgb_p + loss_tri_rgb_p + loss_id_ir_p + loss_tri_ir_p \
-                        + loss_dis + loss_pa + joint_rate * loss_joint + joint_rate * loss_kl + lambda_kl_colors * loss_kl_colors
+                        + loss_dis + loss_pa + loss_joint + loss_kl + lambda_kl_colors * loss_kl_colors
             else:
                 loss = loss_id_rgb + loss_tri_rgb + loss_id_ir + loss_tri_ir \
                         + loss_id_rgb_p + loss_tri_rgb_p + loss_id_ir_p + loss_tri_ir_p \
-                        + loss_dis + loss_pa + joint_rate * loss_joint + joint_rate * loss_kl + lambda_kl_colors * loss_kl_colors + loss_idmmd + loss_brige_prob
+                        + loss_dis + loss_pa + loss_joint + loss_kl + lambda_kl_colors * loss_kl_colors + loss_idmmd + loss_brige_prob
 
 
-        joint_rate_llcm = 0.1
         if args.dataset == "llcm":
             if epoch < 2:
                 loss = loss_id_rgb + loss_tri_rgb + loss_id_ir + loss_tri_ir \
                         + loss_id_rgb_p + loss_tri_rgb_p + loss_id_ir_p + loss_tri_ir_p \
-                        + loss_dis + loss_pa + joint_rate_llcm * loss_joint + joint_rate_llcm * loss_kl + lambda_kl_colors * loss_kl_colors
+                        + loss_dis + loss_pa + loss_joint + loss_kl + lambda_kl_colors * loss_kl_colors
             else:
                 loss = loss_id_rgb + loss_tri_rgb + loss_id_ir + loss_tri_ir \
                         + loss_id_rgb_p + loss_tri_rgb_p + loss_id_ir_p + loss_tri_ir_p \
-                        + loss_dis + loss_pa + joint_rate_llcm * loss_joint + joint_rate_llcm * loss_kl + lambda_kl_colors * loss_kl_colors + loss_idmmd + loss_brige_prob
+                        + loss_dis + loss_pa + loss_joint + loss_kl + lambda_kl_colors * loss_kl_colors + loss_idmmd + loss_brige_prob
 
 
-        joint_rate_regdb = 0.3
         if args.dataset == "regdb":
             loss = loss_id_rgb + loss_tri_rgb + loss_id_ir + loss_tri_ir \
                     + loss_id_rgb_p + loss_tri_rgb_p + loss_id_ir_p + loss_tri_ir_p \
-                    + loss_dis + loss_pa + joint_rate_regdb * loss_joint + joint_rate_regdb * loss_kl + lambda_kl_colors * loss_kl_colors + 5 * loss_idmmd + loss_brige_prob
+                    + loss_dis + loss_pa + loss_joint + loss_kl + lambda_kl_colors * loss_kl_colors + 5 * loss_idmmd + loss_brige_prob
 
         kl_loss.update(loss_kl.item(), input_rgb.size(0) + input_ir.size(0))
 
